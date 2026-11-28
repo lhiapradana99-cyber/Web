@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual & Motion Editor</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0c0e;
+      color: #f4f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 24px 20px 100px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .hero {
+      margin-top: 16px;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #16181d;
+      border: 1px solid #262932;
+      color: #d1d5db;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #0b0c0e;
+    }
+
+    .btn-secondary {
+      background-color: #16181d;
+      color: #f4f4f6;
+      border: 1px solid #262932;
+    }
+
+    .notif-card {
+      background-color: #13151a;
+      border: 1px solid #22252e;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .notif-card h2 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .notif-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .notif-icon {
+      width: 38px;
+      height: 38px;
+      background-color: #1d2028;
+      border: 1px solid #2b2f3b;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .notif-text h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f4f4f6;
+      margin-bottom: 2px;
+    }
+
+    .notif-text p {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(19, 21, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #22252e;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 14px;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 18px;
+    }
+
+    .nav-item small {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+    }
+
+    .work-section {
+      margin-top: 32px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f4f4f6;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .work-card {
+      background-color: #13151a;
+      border: 1px solid #22252e;
+      border-radius: 16px;
+      padding: 10px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .work-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #1e222d, #14171f);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .play-btn {
+      width: 40px;
+      height: 40px;
+      background-color: #6366f1;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      padding-left: 2px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .work-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f4f4f6;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .work-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #818cf8;
+      margin-bottom: 6px;
+    }
+
+    .work-info p {
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.4;
+    }
+
+    .panel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #13151a;
+      border: 1px solid #22252e;
+      color: #f4f4f6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 18px;
+      border-radius: 999px;
+    }
+
+    /* === POPUP MODAL PLAYER === */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #131419;
+      border: 1px solid #262833;
+      border-radius: 20px;
+      padding: 14px;
+      animation: popUp 0.25s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-video-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060926;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .modal-video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .modal-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #9ca3af;
+    }
+
+    .modal-body h3 {
+      font-size: 18px;
+      color: #ffffff;
+      margin: 6px 0 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-download {
+      flex: 1;
+      text-align: center;
+      background: #1f212b;
+      border: 1px solid #323544;
+      color: white;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #2e313d;
+      background: #1c1e26;
+      color: #9ca3af;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #22242e;
+      padding-top: 12px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">Available for work</span>
+    <h1>Visual & Motion Editor</h1>
+    <p>Crafting clean edits, smooth transition, and purposeful visuals for your projects</p>
+
+    <div class="cta-group">
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+      <a href="#work" class="btn btn-secondary">See my Preset</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="notif-card">
+      <h2>Notifications</h2>
+
+      <div class="notif-item">
+        <div class="notif-icon">✦</div>
+        <div class="notif-text">
+          <h3>Project-based scope</h3>
+          <p>Clear timeline and deliverables from day one.</p>
+        </div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-icon">⚡</div>
+        <div class="notif-text">
+          <h3>Purposeful motion</h3>
+          <p>Every cut and transition serves the story.</p>
+        </div>
+      </div>
+
+      <div class="notif-item">
+        <div class="notif-icon">💬</div>
+        <div class="notif-text">
+          <h3>Direct communication</h3>
+          <p>Fast updates and revisions without middlemen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work-section">
+      <div class="section-header">
+        <h2>Preset</h2>
+      </div>
+
+      <div class="work-grid">
+        <!-- Kartu 1 -->
+        <div class="work-card" onclick="bukaPreview('Motion Edit Project 01', 'UI & App Animation', 'https://youtu.be/6QL6bQ8-T3E?si=2BltRs7lp3Bi4AQ5', 'https://link1.com')">
+          <div class="work-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="work-info">
+            <h3>Motion Edit Project 01</h3>
+            <span class="work-tag">UI & App Animation</span>
+            <p>Short description about your transition and visual style...</p>
+          </div>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="work-card" onclick="bukaPreview('Velocity & Mograph Edit', 'Short-form Content', 'https://youtu.be/bU881O-bp-0?si=qG0palG_r0dTv6Iv', 'https://link2.com')">
+          <div class="work-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="work-info">
+            <h3>Velocity & Mograph Edit</h3>
+            <span class="work-tag">Short-form Content</span>
+            <p>Personal edit featuring smooth beat sync and motion...</p>
+          </div>
+        </div>
+
+        <!-- Kartu 3 -->
+        <div class="work-card" onclick="bukaPreview('Typography & HUD Edit', 'Motion Graphics', 'https://youtu.be/h1JEjat9plA?si=P2-_XJ2NPsKf-oRN', 'https://link3.com')">
+          <div class="work-thumb">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="work-info">
+            <h3>Typography & HUD Edit</h3>
+            <span class="work-tag">Motion Graphics</span>
+            <p>Clean interface animation combining kinetic text...</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#all-work" class="panel-btn">
+        <span>See all Preset</span>
+        <span>→</span>
+      </a>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span>🏠</span>
+      <small>Home</small>
+    </a>
+    <a href="#work" class="nav-item">
+      <span>🎬</span>
+      <small>Work</small>
+    </a>
+    <a href="#services" class="nav-item">
+      <span>🛠️</span>
+      <small>Services</small>
+    </a>
+    <a href="#contact" class="nav-item">
+      <span>✉️</span>
+      <small>Contact</small>
+    </a>
+  </nav>
+
+  <!-- POPUP PLAYER YOUTUBE -->
+  <div id="presetModal" class="modal-overlay" onclick="tutupModalLuar(event)">
+    <div class="modal-card">
+      <div class="modal-video-box">
+        <iframe id="modalVideo" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+
+      <div class="modal-body">
+        <span id="modalCategory" class="modal-label">SELECTED PRESET</span>
+        <h3 id="modalTitle">Judul Preset</h3>
+
+        <div class="modal-actions">
+          <a id="modalDownload" href="#" target="_blank" class="btn-download">Download Preset</a>
+          <button class="btn-close" onclick="tutupPreview()">✕</button>
+        </div>
+
+        <div class="modal-footer">
+          <span>PRAZ.ZXC</span>
+          <span>PREVIEW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('presetModal');
+    const frame = document.getElementById('modalVideo');
+
+    function ubahKeEmbed(url) {
+      let videoId = '';
+      if (url.includes('youtu.be/')) {
+        videoId = url.split('youtu.be/')[1].split('?')[0];
+      } else if (url.includes('watch?v=')) {
+        videoId = url.split('watch?v=')[1].split('&')[0];
+      } else if (url.includes('shorts/')) {
+        videoId = url.split('shorts/')[1].split('?')[0];
+      }
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    }
+
+    function bukaPreview(judul, kategori, linkYoutube, linkDownload) {
+      document.getElementById('modalTitle').innerText = judul;
+      document.getElementById('modalCategory').innerText = kategori.toUpperCase();
+      document.getElementById('modalDownload').href = linkDownload;
+
+      frame.src = ubahKeEmbed(linkYoutube);
+      modal.classList.add('active');
+    }
+
+    function tutupPreview() {
+      modal.classList.remove('active');
+      frame.src = "";
+    }
+
+    function tutupModalLuar(e) {
+      if (e.target === modal) tutupPreview();
+    }
+  </script>
+</body>
+</html>
